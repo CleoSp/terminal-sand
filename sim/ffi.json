@@ -1,0 +1,18 @@
+{
+  "ffi_format": 6,
+  "libraries": ["target/release/libgrainworks_sim.a"],
+  "functions": [
+    {
+      "name": "rustStep",
+      "symbol": "grainworks_step",
+      "params": ["mutable-bytes", "bytes", "i32", "i32"],
+      "returns": "void"
+    },
+    {
+      "name": "rustExplode",
+      "symbol": "grainworks_explode",
+      "params": ["mutable-bytes", "bytes", "i32", "i32", "i32", "i32", "i32"],
+      "returns": "void"
+    }
+  ]
+}

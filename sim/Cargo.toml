@@ -1,0 +1,13 @@
+[package]
+name = "grainworks-sim"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib", "staticlib"]
+
+[profile.release]
+panic = "abort"
+# One optimization unit across the whole crate: slower to build, faster to run.
+lto = "fat"
+codegen-units = 1

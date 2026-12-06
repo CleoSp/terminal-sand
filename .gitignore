@@ -1,0 +1,11 @@
+/sim/target/
+/node_modules/
+/grainworks
+/grainworks.ll
+/terminal-sand
+/terminal-sand.ll
+/dist/
+*.sav
+.DS_Store
+*.mp4
+/tests/

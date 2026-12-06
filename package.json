@@ -1,0 +1,53 @@
+{
+  "name": "terminal-sand",
+  "version": "0.1.0",
+  "description": "A falling-sand sandbox for the terminal, with real pixels in Ghostty and kitty. Built with tui.",
+  "keywords": [
+    "falling-sand",
+    "sandbox",
+    "game",
+    "terminal",
+    "tui",
+    "particles",
+    "simulation"
+  ],
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CleoSp/terminal-sand.git"
+  },
+  "homepage": "https://github.com/CleoSp/terminal-sand#readme",
+  "type": "module",
+  "bin": {
+    "terminal-sand": "dist/terminal-sand.js"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node terminal-sand.ts",
+    "demo": "node terminal-sand.ts --demo",
+    "build": "cargo build --release --manifest-path sim/Cargo.toml && scriptc build terminal-sand.ts --ffi sim/ffi.json -o terminal-sand",
+    "build:wasm": "node sim/build-wasm.mjs",
+    "build:npm": "node scripts/build-npm.mjs",
+    "prepublishOnly": "npm run build:npm"
+  },
+  "dependencies": {
+    "tui": "0.2.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "scriptc": "^0.5.0"
+  },
+  "imports": {
+    "#sim": {
+      "scriptc": "./sim/native.ts",
+      "default": "./sim/wasm.ts"
+    }
+  }
+}
