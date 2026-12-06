@@ -2,6 +2,8 @@
 
 A falling-sand sandbox for the terminal, inspired by [The Powder Toy](https://powdertoy.co.uk/).
 
+![terminal-sand running in Ghostty: sand pours from a hopper into a cup that fires a laser through mirrors and sets a wooden cage alight](.github/screenshot.png)
+
 Needs Node.js 24 or later.
 
 ```sh
